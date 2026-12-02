@@ -416,7 +416,6 @@ def main_worker_stage1(args, log_s1_name, save_name=''):
         T.ToTensor(),
         normalizer,
         ChannelRandomErasing(probability=0.5),
-        ChannelExchange(gray=2)  # 2
     ])
 
     transform_thermal = T.Compose([
@@ -427,8 +426,7 @@ def main_worker_stage1(args, log_s1_name, save_name=''):
         T.ColorJitter(brightness=0.5, contrast=0.5, saturation=0.5, hue=0.5), 
         T.ToTensor(),
         normalizer,
-        ChannelRandomErasing(probability=0.5),
-        ChannelAdapGray(probability=0.5)])
+        ChannelRandomErasing(probability=0.5)])
 
     for epoch in range(args.epochs):
         with torch.no_grad():
@@ -777,7 +775,6 @@ def main_worker_stage2(args, log_s1_name, log_s2_name, save_name):
         T.ToTensor(),
         normalizer,
         ChannelRandomErasing(probability=0.5),
-        ChannelExchange(gray=2)
     ])
 
     transform_thermal = T.Compose([
@@ -787,8 +784,7 @@ def main_worker_stage2(args, log_s1_name, log_s2_name, save_name):
         T.RandomHorizontalFlip(),
         T.ToTensor(),
         normalizer,
-        ChannelRandomErasing(probability=0.5),
-        ChannelAdapGray(probability=0.5)])
+        ChannelRandomErasing(probability=0.5)])
 
     for epoch in range(start_epoch, args.epochs):
         with torch.no_grad():
