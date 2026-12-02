@@ -372,7 +372,7 @@ def main_worker_stage1(args, log_s1_name, save_name=''):
     best_R1 = 0
     best_epoch = 0
     data_dir = args.data_dir
-    args.logs_dir = osp.join('logs' + '/' + log_s1_name)
+    args.logs_dir = osp.join(args.logs_root, log_s1_name)
     start_time = time.monotonic()
     cudnn.benchmark = True
     sys.stdout = Logger(osp.join(args.logs_dir, save_name+'log.txt'))
@@ -709,7 +709,7 @@ def main_worker_stage2(args, log_s1_name, log_s2_name, save_name):
     best_epoch = 0
     #args.memorybank = 'CMhard'
     data_dir = args.data_dir
-    args.logs_dir = osp.join('logs' + '/' + log_s2_name)
+    args.logs_dir = osp.join(args.logs_root, log_s2_name)
     start_time = time.monotonic()
 
     cudnn.benchmark = True
@@ -726,7 +726,7 @@ def main_worker_stage2(args, log_s1_name, log_s2_name, save_name):
     # Create model
     model = create_model(args)
     ##checkpoint = load_checkpoint(osp.join('./logs/' + log_s1_name, 'model_best.pth.tar'))
-    checkpoint = load_checkpoint(osp.join('./logs/' + log_s1_name, save_name+'model_best.pth.tar'))
+    checkpoint = load_checkpoint(osp.join(args.logs_root, log_s1_name, save_name + 'model_best.pth.tar'))
 
     model.load_state_dict(checkpoint['state_dict'])
 
