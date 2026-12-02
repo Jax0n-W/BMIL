@@ -358,11 +358,12 @@ def main():
         torch.manual_seed(args.seed)
         cudnn.deterministic = True
 
-    log_s1_name = 'sysu_s1'
-    log_s2_name = 'sysu_s2'
-    save_name = args.save_log_name 
+    log_s1_name = 'agreidv2_s1_seed{}'.format(args.seed)
+    log_s2_name = 'agreidv2_s2_seed{}'.format(args.seed)
+    save_name = args.save_log_name
+    args.logs_root = args.logs_dir  # stage functions overwrite args.logs_dir
     main_worker_stage1(args, log_s1_name, save_name=save_name)
-    main_worker_stage2(args, log_s1_name, log_s2_name, save_name=save_name) 
+    main_worker_stage2(args, log_s1_name, log_s2_name, save_name=save_name)
 
 
 def main_worker_stage1(args, log_s1_name, save_name=''):
