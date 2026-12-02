@@ -749,10 +749,10 @@ def main_worker_stage2(args, log_s1_name, log_s2_name, save_name):
             centers_rgb_index = collections.defaultdict(list)
             for i, (label, fname) in enumerate(zip(labels, all_fnames)):
                 if label == -1: continue
-                if 'rgb_modify' in fname:
+                if is_rgb_path(fname):
                     centers_rgb[labels[i]].append(features[i])
                     centers_rgb_index[labels[i]].append(i)
-                elif 'ir_modify' in fname:
+                elif is_ir_path(fname):
                     centers_ir[labels[i]].append(features[i])
                     centers_ir_index[labels[i]].append(i)
                 else:
