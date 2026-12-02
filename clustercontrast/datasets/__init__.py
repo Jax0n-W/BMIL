@@ -13,6 +13,8 @@ from .regdb_ir import regdb_ir
 from .regdb_rgb import regdb_rgb
 from .llcm_rgb import llcm_rgb
 from .llcm_ir import llcm_ir
+from .agreidv2_ir import agreidv2_ir
+from .agreidv2_rgb import agreidv2_rgb
 
 
 __factory = {
@@ -27,7 +29,9 @@ __factory = {
     'regdb_ir':regdb_ir,
     'regdb_rgb':regdb_rgb,
     'llcm_rgb':llcm_rgb,
-    'llcm_ir':llcm_ir
+    'llcm_ir':llcm_ir,
+    'agreidv2_ir': agreidv2_ir,
+    'agreidv2_rgb': agreidv2_rgb,
 }
 
 
