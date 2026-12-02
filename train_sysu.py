@@ -37,6 +37,9 @@ from torch.autograd import Variable
 import math
 from ChannelAug import ChannelAdap, ChannelAdapGray, ChannelRandomErasing, ChannelExchange, Gray
 import scipy.io as sio
+from agreidv2_eval import (
+    evaluate_agreidv2, write_results_csv, ALL_PROTOCOLS, SELECTION_PROTOCOL)
+from agreidv2_modality import is_ir_path, is_rgb_path
 
 
 def get_data(name, data_dir):
