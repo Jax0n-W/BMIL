@@ -15,6 +15,7 @@ from .llcm_rgb import llcm_rgb
 from .llcm_ir import llcm_ir
 from .agreidv2_ir import agreidv2_ir
 from .agreidv2_rgb import agreidv2_rgb
+from .lagper import lagper_ir, lagper_rgb
 
 
 __factory = {
@@ -32,6 +33,8 @@ __factory = {
     'llcm_ir':llcm_ir,
     'agreidv2_ir': agreidv2_ir,
     'agreidv2_rgb': agreidv2_rgb,
+    'lagper_ir': lagper_ir,
+    'lagper_rgb': lagper_rgb,
 }
 
 
